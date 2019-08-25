@@ -1,66 +1,4 @@
-# <img src="docs/static_files/drake_logotype@2x.png" alt="Drake" title="Drake logotype" width="300" style="max-width:300px;">
-
-The well-formed build system.
-
-[![pipeline status](https://gitlab.gruntech.org/mefyl/drake/badges/master/pipeline.svg)](https://gitlab.gruntech.org/mefyl/drake/commits/master) [![coverage report](https://gitlab.gruntech.org/infinit/drake/badges/master/coverage.svg)](https://gitlab.gruntech.org/infinit/drake/commits/master)
-
-## About drake
-
-Drake is a build system written in Python aiming at expressivity,
-consistency and extensibility.
-
-In a nutshell:
-* The declaration of the dependency graph is enforced and separated
-  from the build command, creating a streamlined build process.
-* Build files are plain Python, enabling you to stay declarative or
-  leverage the full power of the language if needed.
-* Support for new build processes can easily be added, no matter how
-  complex.
-* Nested projects are merged in a single graph, enabling rich
-  dependency exploration.
-
-## Project status
-
-Drake is a ~~one man~~ few people project, initially used as an
-internal tool. The core itself is still designed in a clean and
-extensible well suited for collaboration. What can be lacking is
-language support, which need to be implemented. So far the main
-supported languages are:
-
-* C++
-* OCaml
-* Python
-* Go
-* GNU autotools projects
-
-Several convenience tools also have good support, such as Mako
-templating, Debian packaging or Docker.
-
-## Is drake for me ?
-
-If you want a streamlined experience with a widely used, well
-supported build system, then drake might not (yet) be for you.
-
-If existing solution do not satisfy you, and you are ready or need to
-implement the build steps you need, then drake might be the perfect
-base to build upon. More so if the technology you use is one of the
-already well supported one.
-
-## Requirements
-
-Drake requires *Python3* along with the following modules:
-- [greenlet](https://pypi.python.org/pypi/greenlet) *(Micro-threads)*.
-- [orderedset](https://pypi.python.org/pypi/orderedset) *(Set that remembers original insertion order)*.
-
-## Installation
-
-Drake is bootstrapped. From the root of the repository, simply run:
-
-```bash
-src/bin/drake --prefix=/usr/local //install
-```
-
-## Quickstart
+# Quickstart
 
 Basic knowledge of Python 3 is assumed before using Drake. This
 section stays above the hood to give a quick functional overview of
@@ -68,7 +6,7 @@ drake. If anything seems magical, it really isn't, we are just using
 all the available shortcut to keep things as simple as
 possible. Further section dive deeper into the actual interfaces.
 
-### Minimal setup
+## Minimal setup
 
 The simplest setup to build with drake is a `drakefile`, which is a
 python file, that contains a `configure` function. This function
@@ -89,7 +27,7 @@ drake: Entering directory ...
 drake: Leaving directory ...
 ```
 
-### Nodes
+## Nodes
 
 In drake, anything that can be built is called a node. This is often a
 file, the produce of a compilation for instance, but it can really be
@@ -124,7 +62,7 @@ went on to build everything, which is, our `file` node. Unfortunately
 we never specified how to do so, hence the "no builder to make file"
 error.
 
-### Builders
+## Builders
 
 In drake, a builder is an operations that takes zero or more nodes as
 an input, and generate zero or more node as an output. Typically for
@@ -214,7 +152,7 @@ Copy subdir/file
 drake: Leaving directory ...
 ```
 
-### Source files and built files
+## Source files and built files
 
 So far we have only created files out of thin air, but real project
 start with some files that get transformed. Drake calls files provided
@@ -259,7 +197,7 @@ show.
 $ drake --clean
 ```
 
-### Cleaning and other modes
+## Cleaning and other modes
 
 We've said so far that invoking `drake` builds every node it knows
 about. That's however just a default. Drake is in "build" mode by
@@ -282,7 +220,7 @@ We can see here a first difference between source nodes and built
 nodes: `file` was not removed as it is a source node - we wouldn't
 want drake to erase our source code.
 
-### Build tree and source tree
+## Build tree and source tree
 
 Source tree and build tree are a common concept, where built files go
 in a different folder -- the build tree -- that the source directories
@@ -319,7 +257,7 @@ This underline another key difference between source nodes and built
 nodes: the first one live in the source tree, while the latter live in
 the build tree.
 
-### Building specific nodes
+## Building specific nodes
 
 So far we have always asked Drake to build "everything", it is however
 possible to instead pass the list of node we want to build. If we
@@ -362,7 +300,7 @@ drake: Leaving directory ...
 $
 ```
 
-### Rules and non-file nodes
+## Rules and non-file nodes
 
 As previously hinted, most nodes are files, but they can really be
 anything that can be built. The most basic example of this is the
@@ -402,7 +340,7 @@ $
 
 Rules are often used to //install, //check the project, ...
 
-### Configure arguments
+## Configure arguments
 
 Some builds being parametric, Drake support passing arguments to
 configure. These parameters are then reflected in your drakefile help
@@ -432,7 +370,7 @@ drake: Leaving directory ...
 $
 ```
 
-### That's it for a quick overview of Drake !
+## That's it for a quick overview of Drake !
 
 We didn't build anything complex yet, but that's what drake is
 though : a framework, a library really, providing a model to describe
@@ -444,26 +382,13 @@ copy builders we've seen are not core, and simply part of the
 Drake does however come with subpackages to build specific stuff, like
 `drake.cxx` to build C/C++ projects. If a library exist for you
 purpose, you may proceed to its quickstart below, or you may refer to
-the [drake API guide](docs/api.md) if you want to implement your own specific
+the [drake API guide](docs/api) if you want to implement your own specific
 commands.
 
-### Further specific quickstarts
+## Further specific quickstarts
 
-* [C++ compilation quickstart (WIP)](docs/quickstarts/cxx.md)
-* [OCaml compilation quickstart (WIP)](docs/quickstarts/ocaml.md)
-* [Go compilation quickstart (WIP)](docs/quickstarts/go.md)
-* [GNU autotools quickstart (WIP)](docs/quickstarts/gnu.md)
-* [Python quickstart (WIP)](docs/quickstarts/gnu.md)
-
-
-## Helpful Environment Variables
-
-**DRAKE_RAW**
-
-Setting `DRAKE_RAW=1` in your environment will cause Drake to output
-the raw commands that it calls.
-
-**DRAKE_DEBUG_BACKTRACE**
-
-Setting `DRAKE_DEBUG_BACKTRACE=1` in your environment will cause Drake
-to output a backtrace if there is an issue with your build.
+* [C++ compilation quickstart (WIP)](docs/quickstarts/cxx)
+* [OCaml compilation quickstart (WIP)](docs/quickstarts/ocaml)
+* [Go compilation quickstart (WIP)](docs/quickstarts/go)
+* [GNU autotools quickstart (WIP)](docs/quickstarts/gnu)
+* [Python quickstart (WIP)](docs/quickstarts/gnu)
