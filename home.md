@@ -1,4 +1,4 @@
-# <img src="wiki/static_files/drake_logotype@2x.png" alt="Drake" title="Drake" width="300" style="max-width:300px;">
+# <img src="static_files/drake_logotype@2x.png" alt="Drake" title="Drake" width="300" style="max-width:300px;">
 
 The well-formed build system.
 
